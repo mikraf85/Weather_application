@@ -1,0 +1,10 @@
+.venv
+.idea
+
+/.venv
+venv
+/.idea
+idea
+services/__pycache__
+comon/__pycache__
+__pycache__
