@@ -1,19 +1,25 @@
-import os
 import pandas as pd
+import os
 from config import Config
-def save_to_excel(data, filename="weather_data.xlsx"):
-    new_df = pd.DataFrame(data)
 
-    if os.path.exists(filename):
-        existing_df = pd.read_excel(filename)
-        full_df = pd.concat([existing_df, new_df], ignore_index=True)
-    else:
-        full_df = new_df
 
-    full_df.to_excel(filename, index=False)
+# ZAPISYWANIE DANYCH
+def save_to_excel(data):
 
-def read_excel(filename="weather_data.xlsx"):
-    return pd.read_excel(filename)
+    PATH = Config.EXCEL_PATH
+
+    try:
+        new_df = pd.DataFrame(data)
+        if os.path.exists(PATH):
+            current = pd.read_excel(PATH)
+            concat_data = pd.concat([current, new_df], ignore_index=True)
+            concat_data.to_excel(PATH, index=False)
+        else:
+            new_df.to_excel(PATH, index=False)
+
+
+    except Exception as e:
+        print(e)
 
 
 # ODCZYTYWANIE DANYCH

@@ -74,6 +74,5 @@ def save_to_mysql(weather):
 
         print("Dane pogodowe zostały zapisane do bazy")
         conn.close()
-
     except Exception as e:
         print(e)
